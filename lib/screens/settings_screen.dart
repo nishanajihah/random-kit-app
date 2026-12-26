@@ -27,9 +27,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _loadAppVersion() async {
     final packageInfo = await PackageInfo.fromPlatform();
-    setState(() {
-      _appVersion = '${packageInfo.version} (${packageInfo.buildNumber})';
-    });
+    if (mounted) {
+      setState(() {
+        _appVersion = 'v${packageInfo.version} (Build ${packageInfo.buildNumber})';
+      });
+    }
   }
 
   Future<void> _launchURL(String url) async {

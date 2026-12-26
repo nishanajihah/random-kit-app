@@ -108,8 +108,8 @@ Wheel Spinner feature - Decision-making wheel with customizable options
 - Bottom overflow issue on all screens with edge-to-edge display
 - Ad banner positioning with SafeArea implementation
 - Stream listener errors in FortuneWheel widget
-  
----  
+
+---
 
 ## [1.3.0-alpha.1] - 2025-12-7
 

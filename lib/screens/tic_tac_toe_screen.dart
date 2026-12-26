@@ -229,7 +229,10 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
             label: 'PLAYER X',
             score: '${_game.xWins}',
             color: Colors.blue.shade700,
-            bgGradient: [Colors.blue.shade50, Colors.blue.shade100.withAlpha(120)],
+            bgGradient: [
+              Colors.blue.shade50,
+              Colors.blue.shade100.withAlpha(120),
+            ],
             borderColor: Colors.blue.shade200,
             icon: Icons.close_rounded,
           ),
@@ -240,7 +243,10 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
             label: 'DRAWS',
             score: '${_game.draws}',
             color: Colors.grey.shade700,
-            bgGradient: [Colors.grey.shade100, Colors.grey.shade200.withAlpha(120)],
+            bgGradient: [
+              Colors.grey.shade100,
+              Colors.grey.shade200.withAlpha(120),
+            ],
             borderColor: Colors.grey.shade300,
             icon: Icons.drag_handle_rounded,
           ),
@@ -248,10 +254,15 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
         const SizedBox(width: 10),
         Expanded(
           child: _buildScoreCard(
-            label: _game.mode == TicTacToeMode.singlePlayer ? 'AI (O)' : 'PLAYER O',
+            label: _game.mode == TicTacToeMode.singlePlayer
+                ? 'AI (O)'
+                : 'PLAYER O',
             score: '${_game.oWins}',
             color: _brandOrange,
-            bgGradient: [Colors.orange.shade50, Colors.orange.shade100.withAlpha(120)],
+            bgGradient: [
+              Colors.orange.shade50,
+              Colors.orange.shade100.withAlpha(120),
+            ],
             borderColor: Colors.orange.shade300,
             icon: Icons.panorama_fish_eye_rounded,
           ),
@@ -429,9 +440,7 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
 
     Color cellColor = Colors.orange.shade50.withAlpha(140);
     if (isWinningCell) {
-      cellColor = value == 'X'
-          ? Colors.blue.shade100
-          : Colors.orange.shade200;
+      cellColor = value == 'X' ? Colors.blue.shade100 : Colors.orange.shade200;
     }
 
     return GestureDetector(
@@ -466,7 +475,9 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
             child: value.isEmpty
                 ? const SizedBox.shrink(key: ValueKey('empty'))
                 : Icon(
-                    value == 'X' ? Icons.close_rounded : Icons.panorama_fish_eye_rounded,
+                    value == 'X'
+                        ? Icons.close_rounded
+                        : Icons.panorama_fish_eye_rounded,
                     key: ValueKey('$index-$value'),
                     size: iconSize,
                     color: value == 'X' ? Colors.blue.shade700 : _brandOrange,
@@ -483,7 +494,11 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
       children: [
         ElevatedButton.icon(
           onPressed: _resetRound,
-          icon: const Icon(Icons.refresh_rounded, color: Colors.white, size: 22),
+          icon: const Icon(
+            Icons.refresh_rounded,
+            color: Colors.white,
+            size: 22,
+          ),
           label: Text(
             _game.isGameOver ? 'PLAY AGAIN' : 'NEXT ROUND',
             style: const TextStyle(
@@ -520,7 +535,11 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
           child: IconButton(
             onPressed: _resetAll,
             tooltip: 'Reset Score',
-            icon: const Icon(Icons.restart_alt_rounded, color: _brandOrange, size: 28),
+            icon: const Icon(
+              Icons.restart_alt_rounded,
+              color: _brandOrange,
+              size: 28,
+            ),
             padding: const EdgeInsets.all(14),
           ),
         ),

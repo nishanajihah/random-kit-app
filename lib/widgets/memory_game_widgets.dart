@@ -1,6 +1,6 @@
 // lib/widgets/memory_game_widgets.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Reusable widgets for Memory Game:
 // - GameStatsHeader: Clean Score & High Score top banner

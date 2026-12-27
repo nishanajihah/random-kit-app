@@ -2,7 +2,7 @@
 
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../logics/coin_flipper_logic.dart';
 import '../models/coin_flip_state.dart';

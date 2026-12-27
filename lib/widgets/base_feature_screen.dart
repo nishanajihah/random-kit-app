@@ -1,6 +1,6 @@
 // lib/widgets/base_feature_screen.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'ad_banner_widget.dart';
 
 /// A reusable layout wrapper for all feature screens

@@ -1,6 +1,6 @@
 // lib/screens/number_generator_screen.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // import 'utils/app_logger.dart';
 import '../logics/number_generator_logic.dart';

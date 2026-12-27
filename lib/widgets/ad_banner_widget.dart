@@ -1,6 +1,6 @@
 // lib/widgets/ad_banner_widget.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../utils/app_logger.dart';

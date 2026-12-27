@@ -1,7 +1,7 @@
 // lib/screens/tic_tac_toe_screen.dart
 
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../logics/tic_tac_toe_logic.dart';
 import '../widgets/base_feature_screen.dart';

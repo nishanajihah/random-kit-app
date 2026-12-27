@@ -1,7 +1,7 @@
 // lib/screens/wheel_spinner_screen.dart
 
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
 
 import '../utils/app_logger.dart';

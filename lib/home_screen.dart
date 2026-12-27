@@ -1,6 +1,6 @@
 // lib/screens/home_screen.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Note: The new screens we will create/modify
 import 'screens/dice_roller_screen.dart';

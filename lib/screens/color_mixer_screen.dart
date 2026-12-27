@@ -1,6 +1,6 @@
 // lib/screens/color_mixer_screen.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../logics/color_mixer_logic.dart';
 import '../widgets/base_feature_screen.dart';

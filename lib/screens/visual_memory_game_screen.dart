@@ -42,7 +42,9 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
 
   void _initializeGameForLevel(int level) {
     final currentHigh = _gameState.highScore;
-    final availableItems = VisualMemoryGameLogic.getAvailableItemsForLevel(level);
+    final availableItems = VisualMemoryGameLogic.getAvailableItemsForLevel(
+      level,
+    );
     _gameEngine = MemoryGameEngine(availableItems: availableItems);
     _gameEngine.restoreState(
       level: level,
@@ -141,11 +143,15 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
     HapticFeedback.heavyImpact();
 
     // Persist new high score if achieved
-    final savedHigh = await HighScoreService.saveColorMemoryHighScore(_gameState.score);
+    final savedHigh = await HighScoreService.saveColorMemoryHighScore(
+      _gameState.score,
+    );
     if (mounted) {
       setState(() {
         _gameState = _gameState.copyWith(
-          highScore: savedHigh > _gameState.highScore ? savedHigh : _gameState.highScore,
+          highScore: savedHigh > _gameState.highScore
+              ? savedHigh
+              : _gameState.highScore,
         );
       });
     }
@@ -305,7 +311,9 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
                                         shape: BoxShape.circle,
                                         boxShadow: [
                                           BoxShadow(
-                                            color: const Color(0xFFF4750A).withAlpha(140),
+                                            color: const Color(
+                                              0xFFF4750A,
+                                            ).withAlpha(140),
                                             blurRadius: 28,
                                             spreadRadius: 4,
                                             offset: const Offset(0, 8),
@@ -368,7 +376,9 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
                                         borderRadius: BorderRadius.circular(28),
                                       ),
                                       elevation: 12,
-                                      shadowColor: const Color(0xFFF4750A).withAlpha(160),
+                                      shadowColor: const Color(
+                                        0xFFF4750A,
+                                      ).withAlpha(160),
                                     ),
                                   ),
                                 ],
@@ -413,8 +423,8 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
         final gridWidth = count <= 4
             ? (constraints.maxWidth * 0.90).clamp(270.0, 300.0)
             : (count <= 6
-                ? (constraints.maxWidth * 0.90).clamp(280.0, 300.0)
-                : (constraints.maxWidth * 0.92).clamp(280.0, 295.0));
+                  ? (constraints.maxWidth * 0.90).clamp(280.0, 300.0)
+                  : (constraints.maxWidth * 0.92).clamp(280.0, 295.0));
 
         final itemWidth =
             (gridWidth - (10 * (crossAxisCount - 1))) / crossAxisCount;
@@ -437,7 +447,8 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
               itemCount: colors.length,
               itemBuilder: (context, index) {
                 final colorItem = colors[index];
-                final isHighlighted = _currentHighlightedColorId == colorItem.id;
+                final isHighlighted =
+                    _currentHighlightedColorId == colorItem.id;
                 final baseColor = Color(colorItem.colorValue);
 
                 return GestureDetector(
@@ -460,24 +471,21 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
                         ),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color:
-                              isHighlighted
-                                  ? Colors.white
-                                  : Colors.white.withAlpha(120),
+                          color: isHighlighted
+                              ? Colors.white
+                              : Colors.white.withAlpha(120),
                           width: isHighlighted ? 4 : 2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color:
-                                isHighlighted
-                                    ? baseColor.withAlpha(200)
-                                    : baseColor.withAlpha(80),
+                            color: isHighlighted
+                                ? baseColor.withAlpha(200)
+                                : baseColor.withAlpha(80),
                             blurRadius: isHighlighted ? 24 : 10,
                             spreadRadius: isHighlighted ? 5 : 1,
-                            offset:
-                                isHighlighted
-                                    ? const Offset(0, 0)
-                                    : const Offset(0, 4),
+                            offset: isHighlighted
+                                ? const Offset(0, 0)
+                                : const Offset(0, 4),
                           ),
                         ],
                       ),
@@ -487,19 +495,17 @@ class _VisualMemoryGameScreenState extends State<VisualMemoryGameScreen> {
                           height: itemWidth * 0.26,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color:
-                                isHighlighted
-                                    ? baseColor
-                                    : Colors.white.withAlpha(60),
-                            boxShadow:
-                                isHighlighted
-                                    ? [
-                                      BoxShadow(
-                                        color: Colors.white.withAlpha(200),
-                                        blurRadius: 10,
-                                      ),
-                                    ]
-                                    : null,
+                            color: isHighlighted
+                                ? baseColor
+                                : Colors.white.withAlpha(60),
+                            boxShadow: isHighlighted
+                                ? [
+                                    BoxShadow(
+                                      color: Colors.white.withAlpha(200),
+                                      blurRadius: 10,
+                                    ),
+                                  ]
+                                : null,
                           ),
                         ),
                       ),
